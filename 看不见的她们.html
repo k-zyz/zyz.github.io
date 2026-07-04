@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看不见的她们 | 中国影视行业性别版图观察</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#9c2b2f;
+    --red-deep:#7a1f24;
+    --teal:#1b6b68;
+    --teal-deep:#134f4d;
+    --gold:#c49a3a;
+    --ink:#1c1a17;
+    --ink-soft:#3a3630;
+    --paper:#f7f3ec;
+    --paper-dim:#efe8db;
+    --paper-line:#ddd4c2;
+    --gray:#75705f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+    font-weight:400;
+    line-height:1.9;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  /* progress bar */
+  .progress{
+    position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg, var(--red), var(--gold), var(--teal));
+    z-index:999; transition:width .08s linear;
+  }
+
+  .topbar{
+    position:fixed; top:0; left:0; right:0; z-index:900;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 6vw; font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    font-size:11px; letter-spacing:.12em; color:var(--ink-soft);
+    background:rgba(247,243,236,.86); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--paper-line);
+  }
+  .topbar span.dot{color:var(--red);}
+
+  .wrap{max-width:1200px; margin:0 auto; padding:0 6vw;}
+  .col{max-width:680px; margin:0 auto;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
+    padding:120px 6vw 80px; position:relative;
+  }
+  .hero-kicker{
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:12px; letter-spacing:.22em;
+    color:var(--red); text-transform:uppercase; margin-bottom:28px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-kicker::before{content:""; width:28px; height:1px; background:var(--red);}
+  h1.headline{
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif; font-weight:900;
+    font-size:clamp(42px, 8vw, 92px); line-height:1.08; letter-spacing:-.01em;
+    color:var(--ink); max-width:920px;
+  }
+  .headline em{
+    font-style:normal; color:var(--red);
+    background:linear-gradient(180deg, transparent 62%, rgba(156,43,47,.15) 62%);
+  }
+  .hero-sub{
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif; font-weight:500; font-size:clamp(17px,2.4vw,22px);
+    color:var(--ink-soft); margin-top:26px; max-width:600px;
+  }
+  .hero-lead{
+    margin-top:44px; max-width:620px; font-size:16.5px; color:var(--ink-soft);
+  }
+  .hero-stat-row{
+    margin-top:56px; display:flex; gap:56px; flex-wrap:wrap; align-items:flex-end;
+  }
+  .hero-stat{}
+  .hero-stat .num{
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-weight:600;
+    font-size:clamp(46px,6vw,64px); color:var(--teal); line-height:1;
+  }
+  .hero-stat.f .num{color:var(--red);}
+  .hero-stat .lbl{
+    margin-top:10px; font-size:13px; color:var(--gray); max-width:180px; line-height:1.5;
+  }
+  .hero-ratio{
+    margin-top:60px; max-width:620px;
+  }
+  .hero-ratio-bar{
+    height:10px; width:100%; display:flex; border-radius:2px; overflow:hidden;
+  }
+  .hero-ratio-bar .f{background:var(--red); width:11%;}
+  .hero-ratio-bar .m{background:var(--teal); width:89%;}
+  .hero-ratio-caption{
+    display:flex; justify-content:space-between; font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    font-size:11px; color:var(--gray); margin-top:8px;
+  }
+  .scroll-hint{
+    position:absolute; bottom:36px; left:6vw; font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;
+    font-size:11px; color:var(--gray); display:flex; align-items:center; gap:8px;
+  }
+  .scroll-hint .line{width:1px; height:34px; background:var(--gray); position:relative; overflow:hidden;}
+  .scroll-hint .line::after{
+    content:""; position:absolute; top:-34px; left:0; width:1px; height:34px; background:var(--red);
+    animation:slide 1.8s ease-in-out infinite;
+  }
+  @keyframes slide{ to{ top:34px; } }
+
+  /* ---------- SECTION SYSTEM ---------- */
+  section.finding{
+    position:relative; padding:96px 6vw 30px; border-top:1px solid var(--paper-line);
+  }
+  .finding-inner{max-width:680px; margin:0 auto; position:relative;}
+  .numeral{
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif; font-weight:700; font-size:15px;
+    color:var(--gold); letter-spacing:.08em; margin-bottom:18px; display:block;
+  }
+  h2.finding-title{
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif; font-weight:700; font-size:clamp(26px,3.4vw,36px);
+    line-height:1.35; color:var(--ink); max-width:600px;
+  }
+  .ratio-chip{
+    margin-top:22px; max-width:420px;
+  }
+  .ratio-chip .bar{height:7px; display:flex; border-radius:2px; overflow:hidden;}
+  .ratio-chip .bar .f{background:var(--red);}
+  .ratio-chip .bar .m{background:var(--teal);}
+  .ratio-chip .labels{
+    display:flex; justify-content:space-between; margin-top:7px;
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:11px; color:var(--gray);
+  }
+  .ratio-chip .labels .fL{color:var(--red-deep);}
+  .ratio-chip .labels .mL{color:var(--teal-deep);}
+
+  .finding-body{margin-top:30px; font-size:16px; color:var(--ink-soft); max-width:620px;}
+  .finding-body p{margin-bottom:18px;}
+  .finding-body p:first-child::first-letter{
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif; font-weight:700; font-size:46px; color:var(--red);
+    float:left; line-height:.8; padding-right:10px; padding-top:6px;
+  }
+  .finding-body strong{color:var(--ink); font-weight:600; border-bottom:2px solid var(--gold);}
+
+  figure.chart{
+    margin:44px 0 8px; background:#fff; border:1px solid var(--paper-line);
+    padding:18px 18px 14px;
+  }
+  figure.chart img{width:100%; display:block;}
+  figure.chart figcaption{
+    margin-top:12px; font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:11.5px;
+    color:var(--gray); line-height:1.6; padding:0 2px;
+  }
+  figure.chart figcaption .src{color:var(--gold); margin-right:6px;}
+
+  .two-chart{display:grid; grid-template-columns:1fr; gap:28px;}
+  @media(min-width:860px){
+    .two-chart.side{grid-template-columns:1fr 1fr;}
+  }
+
+  /* ============ VIZ: dependency-free chart system ============ */
+  .viz{position:relative; width:100%; user-select:none;}
+  .viz svg{overflow:visible;}
+  .viz-tooltip{
+    position:absolute; pointer-events:none; background:#1c1a17; color:#f2ede2;
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:11px;
+    padding:6px 9px; border-radius:4px; white-space:nowrap; opacity:0;
+    transition:opacity .15s ease; z-index:20; transform:translate(-50%,-130%);
+  }
+  .viz-legend{
+    display:flex; gap:16px; flex-wrap:wrap; margin-top:16px;
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:11px; color:var(--gray);
+  }
+  .viz-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .viz-legend .dot{width:9px; height:9px; border-radius:50%; display:inline-block; flex:none;}
+
+  .viz-bar{position:relative; width:100%; height:100%;}
+  .viz-bar .grid-line{position:absolute; left:0; right:0; border-top:1px dashed var(--paper-line);}
+  .viz-bar .grid-label{position:absolute; left:0; font-size:10px; color:var(--gray); transform:translateY(-50%); font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;}
+  .viz-bar .plot-area{position:absolute; top:0; bottom:42px; display:flex;}
+  .viz-bar .bar-group{flex:1; display:flex; align-items:flex-end; justify-content:center; gap:5px; height:100%; position:relative;}
+  .viz-bar .bar-col{width:24px; height:0%; border-radius:3px 3px 0 0; position:relative; transition:height 1.1s cubic-bezier(.16,.84,.24,1);}
+  .viz-bar .bar-val{position:absolute; top:-19px; left:50%; transform:translateX(-50%); font-size:10.5px; color:var(--ink-soft); opacity:0; transition:opacity .5s ease .7s; white-space:nowrap; font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;}
+  .viz-bar.revealed .bar-val{opacity:1;}
+  .viz-bar .cat-label{position:absolute; top:100%; margin-top:8px; left:0; right:0; text-align:center; font-size:10.5px; color:var(--gray); line-height:1.3; padding:0 2px; white-space:pre-line;}
+
+  .viz-hbar{position:relative; width:100%; display:flex; flex-direction:column; justify-content:space-around; height:100%;}
+  .viz-hbar .hb-row{display:flex; flex-direction:column; gap:5px;}
+  .viz-hbar .hb-cat{font-size:11.5px; color:var(--ink-soft); margin-bottom:2px;}
+  .viz-hbar .hb-track{background:var(--paper-dim); height:14px; border-radius:3px; position:relative; overflow:visible;}
+  .viz-hbar .hb-fill{height:100%; width:0%; border-radius:3px; transition:width 1.1s cubic-bezier(.16,.84,.24,1); position:relative;}
+  .viz-hbar .hb-val{position:absolute; right:-38px; top:50%; transform:translateY(-50%); font-size:10.5px; color:var(--ink-soft); opacity:0; transition:opacity .5s ease .7s; font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;}
+  .viz-hbar.revealed .hb-val{opacity:1;}
+
+  .viz-stack{display:flex; flex-direction:column; gap:22px; justify-content:center; height:100%;}
+  .viz-stack .st-cat{font-size:11.5px; color:var(--ink-soft); margin-bottom:6px;}
+  .viz-stack .st-track{display:flex; height:34px; border-radius:4px; overflow:hidden; background:var(--paper-dim);}
+  .viz-stack .st-seg{width:0%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:12px; font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; transition:width 1.1s cubic-bezier(.16,.84,.24,1);}
+
+  .viz-scatter{position:relative; width:100%; height:100%;}
+  .viz-scatter .grid-line{position:absolute; left:0; right:0; border-top:1px dashed var(--paper-line);}
+  .viz-scatter .grid-label{position:absolute; left:0; font-size:10px; color:var(--gray); transform:translateY(-50%); font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;}
+  .viz-scatter .plot-area{position:absolute; top:0; bottom:42px;}
+  .viz-scatter .sc-col-label{position:absolute; top:100%; margin-top:8px; text-align:center; font-size:11px; color:var(--gray); transform:translateX(-50%); line-height:1.3; white-space:pre-line;}
+  .viz-scatter .dot{
+    position:absolute; width:22px; height:22px; border-radius:50%;
+    transform:translate(-50%,-50%) scale(0); transition:transform .8s cubic-bezier(.34,1.56,.64,1), top 1s cubic-bezier(.16,.84,.24,1);
+  }
+  .viz-scatter.revealed .dot{transform:translate(-50%,-50%) scale(1);}
+
+  .viz-donut{display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%;}
+  .viz-radar{display:flex; align-items:center; justify-content:center; height:100%;}
+
+  .viz-line{position:relative; width:100%; height:100%;}
+  .viz-line .grid-line{position:absolute; left:0; right:0; border-top:1px dashed var(--paper-line);}
+  .viz-line .grid-label{position:absolute; font-size:10px; color:var(--gray); transform:translateY(-50%); font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;}
+  .viz-line .x-label{position:absolute; bottom:0; font-size:10px; color:var(--gray); transform:translateX(-50%); font-family:"IBM Plex Mono","SF Mono",Consolas,monospace;}
+  .viz-line .pt{cursor:pointer;}
+
+  figure.chart .chart-note{
+    margin-top:10px; display:flex; gap:18px; flex-wrap:wrap;
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:11px; color:var(--gray);
+  }
+  figure.chart .chart-note span::before{content:"● "; font-size:9px;}
+  figure.chart .chart-note span.f::before{color:var(--red);}
+  figure.chart .chart-note span.m::before{color:var(--teal);}
+
+  /* ---------- FUNNEL ---------- */
+  .funnel{display:flex; flex-direction:column; align-items:center; margin:44px auto 4px; max-width:560px;}
+  .funnel-layer{
+    width:0%; min-width:220px; box-sizing:border-box; color:#fff; text-align:center;
+    padding:22px 22px; opacity:0; transform:translateY(14px);
+    border-radius:3px; margin-bottom:3px;
+    transition:width 1s cubic-bezier(.2,.8,.2,1), opacity .7s ease, transform .7s ease;
+  }
+  .funnel-layer:last-child{margin-bottom:0;}
+  .funnel-layer .fl-label{
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:10.5px; letter-spacing:.06em;
+    opacity:.8; margin-bottom:10px; text-transform:uppercase;
+  }
+  .funnel-layer .fl-pct{
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-weight:700; font-size:26px;
+    line-height:1; margin-bottom:10px;
+  }
+  .funnel-layer .fl-desc{font-size:13.5px; line-height:1.65; opacity:.96;}
+  .funnel-layer.visible{opacity:1; transform:translateY(0);}
+  .funnel-layer:nth-child(1){background:var(--red-deep);}
+  .funnel-layer:nth-child(2){background:#8a6a2a;}
+  .funnel-layer:nth-child(3){background:#4d6b3e;}
+  .funnel-layer:nth-child(4){background:var(--teal-deep);}
+  .funnel-layer:nth-child(5){background:var(--teal);}
+
+  /* ---------- TIMELINE (vertical) ---------- */
+  .timeline{margin:56px 0 20px; position:relative; padding-left:30px;}
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px; width:2px;
+    background:var(--paper-line);
+  }
+  .timeline .fill{
+    position:absolute; left:5px; top:6px; width:2px; height:0%;
+    background:var(--gold); transition:height 1.6s cubic-bezier(.16,.84,.24,1);
+  }
+  .tl-node{position:relative; margin-bottom:38px; opacity:0; transform:translateX(-10px); transition:opacity .6s ease, transform .6s ease;}
+  .tl-node:last-child{margin-bottom:0;}
+  .tl-node.visible{opacity:1; transform:translateX(0);}
+  .tl-dot{
+    position:absolute; left:-30px; top:3px; width:12px; height:12px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--gold); z-index:2;
+    transform:scale(0); transition:transform .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .tl-node.visible .tl-dot{transform:scale(1); background:var(--gold);}
+  .tl-year{
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-weight:600; font-size:16px;
+    color:var(--ink);
+  }
+  .tl-desc{
+    font-size:13px; color:var(--gray); margin-top:7px; line-height:1.75; max-width:480px;
+  }
+
+  .pull{
+    margin:40px 0; padding:28px 30px; border-left:3px solid var(--red);
+    background:var(--paper-dim); font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;
+    font-size:19px; line-height:1.7; color:var(--ink); font-weight:500;
+  }
+
+  /* ---------- FUNNEL / TIMELINE full width ---------- */
+  .full-bleed{max-width:920px; margin:44px auto 8px;}
+
+  /* ---------- CONCLUSION ---------- */
+  .conclusion{
+    padding:110px 6vw 60px; background:var(--ink); color:var(--paper);
+    position:relative;
+  }
+  .conclusion-inner{max-width:680px; margin:0 auto; position:relative;}
+  .conclusion .numeral{color:var(--gold);}
+  .conclusion h2{
+    font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif; font-weight:700; font-size:clamp(28px,4vw,42px);
+    line-height:1.35; margin-bottom:32px;
+  }
+  .conclusion p{font-size:16.5px; color:#d8d3c6; margin-bottom:18px; max-width:600px;}
+  .conclusion p strong{color:#fff; font-weight:600;}
+  .conclusion .sign{
+    margin-top:52px; display:flex; align-items:center; gap:16px;
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:12px; color:#a49d88;
+  }
+  .conclusion .sign .swatch{display:flex; height:6px; width:120px; border-radius:2px; overflow:hidden;}
+  .conclusion .sign .swatch .f{background:var(--red); width:50%;}
+  .conclusion .sign .swatch .m{background:var(--teal); width:50%;}
+
+  footer{
+    padding:40px 6vw 60px; background:var(--ink); color:#8f8874;
+    font-family:"IBM Plex Mono","SF Mono",Consolas,monospace; font-size:11px; line-height:2;
+    border-top:1px solid #33302a;
+  }
+  footer .foot-wrap{max-width:680px; margin:0 auto;}
+  footer a{color:#b9b19a;}
+
+  @media (max-width:600px){
+    .hero{padding-top:110px;}
+    .hero-stat-row{gap:34px;}
+    figure.chart{padding:12px 12px 10px;}
+    section.finding{padding:70px 5vw 10px;}
+  }
+
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--paper);}
+  ::-webkit-scrollbar-thumb{background:var(--paper-line); border-radius:5px;}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <span>数据新闻 <span class="dot">·</span> 影视产业性别观察</span>
+  <span id="clock">2026</span>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-kicker">DATA JOURNALISM / 数据新闻</div>
+  <h1 class="headline">看不见<em>的她们</em></h1>
+  <p class="hero-sub">一份关于中国影视行业性别版图的数据观察</p>
+  <p class="hero-lead">
+    银幕之上,女性形象从未缺席,却常常被压缩进有限的几种模板;银幕之后,决定这些模板该如何被书写、被拍摄、被投资的人,更是长期由男性主导。本文梳理国内外多组公开数据,
+    试图回答一个问题——当我们讲述"她"的故事时,握着笔和摄影机的,究竟是谁?
+  </p>
+
+  <div class="hero-stat-row">
+    <div class="hero-stat">
+      <div class="num">89%</div>
+      <div class="lbl">2020年中国院线导演中,男性占比</div>
+    </div>
+    <div class="hero-stat f">
+      <div class="num">67%</div>
+      <div class="lbl">国产票房头部影片,未通过贝克德尔测试的比例</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">11.7%</div>
+      <div class="lbl">2024年,女性导演影片占全年总票房的比例</div>
+    </div>
+  </div>
+
+  <div class="hero-ratio">
+    <div class="hero-ratio-bar"><div class="f"></div><div class="m"></div></div>
+    <div class="hero-ratio-caption"><span>女性 11%</span><span>中国院线导演性别构成 · 2020</span><span>男性 89%</span></div>
+  </div>
+
+  <div class="scroll-hint"><div class="line"></div><span>SCROLL</span></div>
+</section>
+
+<!-- ============ 一 幕后 ============ -->
+<section class="finding" id="s1">
+  <div class="finding-inner">
+    <span class="numeral">一 / ONE</span>
+    <h2 class="finding-title">谁在讲故事:幕后主创的性别鸿沟</h2>
+    <div class="ratio-chip">
+      <div class="bar"><div class="f" style="width:11%"></div><div class="m" style="width:89%"></div></div>
+      <div class="labels"><span class="fL">中国院线导演 · 女 11%</span><span class="mL">男 89%</span></div>
+    </div>
+    <div class="finding-body">
+      <p>好莱坞TOP250影片中,女性导演占比为22%,女性编剧稍高,为23%——这个数字本身已经足够刺眼。但当镜头转向中国院线,女性导演占比进一步收窄至11%左右,男性占比高达89%,几乎是好莱坞的两倍差距。</p>
+      <p>这不只是"行业惯性"四个字能解释的。它指向全球影视工业共同的结构性排斥:执导权始终集中在少数人手中,而中国市场的门槛,比好莱坞更高。谁能站上片场喊"开机",从一开始就已经被筛选过一轮。</p>
+      <figure class="chart">
+        <div class="viz" id="viz01" style="height:310px"></div>
+        <figcaption><span class="src">FIG.01</span>中外热门影片幕后主创性别占比对比 · 好莱坞TOP250导演/编剧 与 中国院线导演(2020)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 二 视角 ============ -->
+<section class="finding" id="s2">
+  <div class="finding-inner">
+    <span class="numeral">二 / TWO</span>
+    <h2 class="finding-title">镜头对准谁:叙事视角的失衡</h2>
+    <div class="ratio-chip">
+      <div class="bar"><div class="f" style="width:20%"></div><div class="m" style="width:80%"></div></div>
+      <div class="labels"><span class="fL">纯女主剧 20%</span><span class="mL">纯男主/群像 80%</span></div>
+    </div>
+    <div class="finding-body">
+      <p>把镜头从幕后转向叙事本身,失衡依然存在。对110部国产热播剧的统计显示,纯男主视角剧集有46部,占比41.82%;纯女主视角剧集仅22部,占比20%;剩下的42部为群像或双主角叙事。</p>
+      <p>换句话说,即便把言情、家庭这类通常被视为"女性向"的题材全部计入,以女性为绝对叙事中心的作品也不足两成。男性视角是默认设置,女性视角是需要被特别标注的"例外"——<strong>谁的经验被当作"普遍",谁的经验只能被当作"细分品类"</strong>,答案已经不言自明。</p>
+      <figure class="chart">
+        <div class="viz" id="viz02" style="height:300px"></div>
+        <figcaption><span class="src">FIG.02</span>110部国产热播剧主角性别视角分布 · 数据来源:新京报×人民网</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 三 角色画像 ============ -->
+<section class="finding" id="s3">
+  <div class="finding-inner">
+    <span class="numeral">三 / THREE</span>
+    <h2 class="finding-title">被看见的方式:角色画像里的偏见</h2>
+    <div class="ratio-chip">
+      <div class="bar"><div class="f" style="width:13%"></div><div class="m" style="width:87%"></div></div>
+      <div class="labels"><span class="fL">强类型核心主角 · 女 13%</span><span class="mL">男 87%</span></div>
+    </div>
+    <div class="finding-body">
+      <p>数据之外,更值得追问的是:即便女性角色出现在镜头里,她被允许成为什么样的人?再往下看角色画像本身,三组数据合在一起,勾勒出一条清晰的边界线。40岁以上的主角中,男性占比接近四成,女性不足一成——男演员的角色随年龄增长而愈发丰富(智者、领袖、权威),女演员的"可用形象"却随年龄增长而收窄,这本身就是一种刻板印象在票房数据里的显影。</p>
+      <p>在悬疑、动作、犯罪这类强类型影片中,核心主角由男性出演的比例高达87%,女性仅占一成出头——仿佛"破案""搏斗""决断"天然属于男性叙事,女性角色则被默认安放在情感、家庭、辅助的位置上。而当角色终于摆脱"婚恋线"、以独立职场身份推动剧情时,男性依然占据约81%,女性刚过18%,说明即便给女性一个职业身份,她的故事线也大概率仍会被拉回感情戏。</p>
+      <p>这三组数据指向同一个结论:女性角色的可见度,往往要同时闯过<strong>年龄、类型、情感关系</strong>三重关卡——而每一重关卡,本质上都是一种刻板印象在替她做选择。</p>
+      <figure class="chart">
+        <div class="viz" id="viz03" style="height:260px"></div>
+        <figcaption><span class="src">FIG.03</span>40岁以上主角 / 强类型影片核心主角 / 脱离婚恋的职场主线角色 · 性别占比对比</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 四 贝克德尔 ============ -->
+<section class="finding" id="s4">
+  <div class="finding-inner">
+    <span class="numeral">四 / FOUR</span>
+    <h2 class="finding-title">通不过的对话:一道极低的门槛</h2>
+    <div class="ratio-chip">
+      <div class="bar"><div class="f" style="width:67%"></div><div class="m" style="width:33%"></div></div>
+      <div class="labels"><span class="fL">未通过 67%</span><span class="mL">通过 33%</span></div>
+    </div>
+    <div class="finding-body">
+      <p>贝克德尔测试的标准并不高——一部影片只需出现两位有名有姓的女性角色,并且她们之间聊过一次与男人无关的话题,即可通过。这几乎是叙事领域能想到的最低门槛。</p>
+      <p>然而,国产票房TOP头部影片中,有67%未能通过这道门槛;放眼全球大片与好莱坞超英电影,这一比例是68%,几乎与中国持平。<strong>中外差距几乎为零</strong>,这或许比任何单一数据都更能说明问题:女性角色的"失语",不是某种文化特殊性造成的,而是全球影视工业共有的默认设置。</p>
+      <figure class="chart">
+        <div class="viz" id="viz04" style="height:170px"></div>
+        <figcaption><span class="src">FIG.04</span>中外商业大片贝克德尔测试(Bechdel Test)不通过率对比</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 五 天花板 ============ -->
+<section class="finding" id="s5">
+  <div class="finding-inner">
+    <span class="numeral">五 / FIVE</span>
+    <h2 class="finding-title">天花板在哪里:题材决定票房上限</h2>
+    <div class="ratio-chip">
+      <div class="bar"><div class="f" style="width:12%"></div><div class="m" style="width:88%"></div></div>
+      <div class="labels"><span class="fL">传统工业赛道票房占比 女 12%</span><span class="mL">男 88%</span></div>
+    </div>
+    <div class="finding-body">
+      <p>把男女导演的票房成绩按题材赛道拆开看,差异更加具体,也更加意外。在悬疑、动作等传统工业赛道,男性导演的单片最高票房接近45亿,女性导演的天花板不足6亿,相差近8倍——差距之大,几乎让人以为这是两个不同的行业。</p>
+      <p>但把镜头转向喜剧、剧情等大众现实赛道,数据出现了反转——女性导演的单片最高票房反而冲到约54亿,高于男性导演的约40亿。<strong>女性并非拍不出高票房,而是几乎只被允许在"现实题材"里证明这件事</strong>。工业化程度越高、投资规模越大的项目,女性导演获得掌镜机会的概率就越低——票房天花板,首先是一道机会的天花板,其次才是能力的天花板,而这道机会的天花板,恰恰是由谁来分配资源决定的。</p>
+      <figure class="chart">
+        <div class="viz" id="viz05" style="height:310px"></div>
+        <figcaption><span class="src">FIG.05</span>不同题材赛道下的男女导演单片最高票房对比 · 单位:亿元</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 六 资源分配 ============ -->
+<section class="finding" id="s6">
+  <div class="finding-inner">
+    <span class="numeral">六 / SIX</span>
+    <h2 class="finding-title">资源分配:三重同构的天花板</h2>
+    <div class="ratio-chip">
+      <div class="bar"><div class="f" style="width:9%"></div><div class="m" style="width:91%"></div></div>
+      <div class="labels"><span class="fL">强类型商业片主创 女 9%</span><span class="mL">男 91%</span></div>
+    </div>
+    <div class="finding-body">
+      <p>把视野拉得更宽,国内院线、好莱坞院线、美国流媒体——三个几乎互不相干的市场,呈现出高度一致的男性主导结构。无论平台规则、审美偏好、发行逻辑有多大差异,女性占比始终被压缩在一个狭窄的三角区间内,仿佛存在一条心照不宣的行业默契。</p>
+      <p>而回到国内数据,全年院线总票房、亿元票房导演人数、强类型商业片主创,三项指标中女性占比全部低于12%,男性均在88%以上。<strong>资源分配的逻辑高度同构</strong>——这不是某一个环节的偶然,而是从立项、投资到发行的全链条系统性倾斜,任何单一环节的改善都很难独自撼动这个结构。</p>
+      <div class="two-chart side">
+        <figure class="chart">
+          <div class="viz" id="viz06" style="height:300px"></div>
+          <figcaption><span class="src">FIG.06</span>国内院线 · 好莱坞院线 · 美国流媒体,性别占比雷达对比</figcaption>
+        </figure>
+        <figure class="chart">
+          <div class="viz" id="viz07" style="height:310px"></div>
+          <figcaption><span class="src">FIG.07</span>全年院线总票房 / 亿元票房导演人数 / 强类型商业片主创,性别占比</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 七 趋势 ============ -->
+<section class="finding" id="s7">
+  <div class="finding-inner">
+    <span class="numeral">七 / SEVEN</span>
+    <h2 class="finding-title">看得见的觉醒,看不见的天花板</h2>
+    <div class="finding-body">
+      <p>时间维度上的数据,呈现出一种刺眼的对照。2017年至2019年,女导演作品在柏林电影节华语入围中的占比,从22%一路攀升至45%,随后回落至34%;但同期,女导演作品在国内院线的排片占比,始终徘徊在8%至12%之间,几乎是一条平缓的直线,仿佛国际影展的认可从未真正传导到国内的资源分配体系里。</p>
+      <p><strong>艺术领域的觉醒,与商业领域的保守</strong>,构成了这份数据里最尖锐的落差——国际影展愿意为女性导演打开大门,而国内市场的资源分配逻辑,却几乎纹丝未动。</p>
+      <figure class="chart">
+        <div class="viz" id="viz08" style="height:300px"></div>
+        <figcaption><span class="src">FIG.08</span>女导演作品占比趋势(2017–2020) · 柏林电影节华语入围比例 vs 国内院线上映国产片比例</figcaption>
+      </figure>
+      <p>更值得追问的是,这种保守是否真的有市场依据?收视率数据给出了否定的答案。2010年至2015年间,女性题材剧集的平均收视率长期高于男性题材;直到2018年前后两者才逐渐拉平,并在近几年一同走低。</p>
+      <p>换言之,<strong>题材的性别标签,从来不是收视率的决定因素</strong>,却常常成为投资决策台面下的隐性门槛——观众用真实的收看行为投了票,但这张票并没有转化为下一部同类作品获得投资的筹码。</p>
+      <figure class="chart">
+        <div class="viz" id="viz09" style="height:320px"></div>
+        <figcaption><span class="src">FIG.09</span>男性题材 vs 女性题材剧集平均收视率趋势(2010–2024)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 八 漏斗 ============ -->
+<section class="finding" id="s8">
+  <div class="finding-inner">
+    <span class="numeral">八 / EIGHT</span>
+    <h2 class="finding-title">层层筛选:一个不断收窄的漏斗</h2>
+    <div class="finding-body">
+      <p>如果把行业想象成一座漏斗,女性创作者的处境会更加清楚。在最底层的创作报名阶段,短片领域女性创作者已接近50%,金鸡创投女导演占比30%,山海计划达46%——起点并不算低,说明想讲故事、有能力讲故事的女性创作者从不稀缺。</p>
+      <p>但进入第二层"商业类型筛选"后,数字骤然收缩:FIRST影展类型片女导演仅占10%,强类型编剧不足9%。到第三层"院线青年导演"阶段,女性占比降至17%;而站在漏斗最顶端、真正能触碰票房的头部影片,2024年女性导演作品的总票房,仅占全年大盘的<strong>11.7%</strong>。</p>
+      <p>漏斗的每一层收窄,都不是自然衰减,而是一次具体的筛选——谁在决定"类型片"该由谁来拍?人才没有在漏斗里凭空消失,是筛选机制把她们过滤了出去。</p>
+      <div class="funnel full-bleed" id="funnel10">
+        <div class="funnel-layer" data-pct="100">
+          <div class="fl-label">底层 · 创作报名层</div>
+          <div class="fl-pct">100%</div>
+          <div class="fl-desc">金鸡创投女导演30% / 山海计划46%,短片女性创作者近50%</div>
+        </div>
+        <div class="funnel-layer" data-pct="85">
+          <div class="fl-label">第二层 · 商业类型筛选层</div>
+          <div class="fl-pct">85%</div>
+          <div class="fl-desc">FIRST类型片女导演仅10%,强类型编剧女性不足9%</div>
+        </div>
+        <div class="funnel-layer" data-pct="47">
+          <div class="fl-label">第三层 · 院线青年导演层</div>
+          <div class="fl-pct">47%</div>
+          <div class="fl-desc">青年导演中女性占17%</div>
+        </div>
+        <div class="funnel-layer" data-pct="30">
+          <div class="fl-label">第四层 · 亿元票房头部层</div>
+          <div class="fl-pct">30%</div>
+          <div class="fl-desc">能触及亿元票房的头部项目,女性主创比例持续收窄</div>
+        </div>
+        <div class="funnel-layer" data-pct="11.7">
+          <div class="fl-label">顶层 · 票房贡献层</div>
+          <div class="fl-pct">11.7%</div>
+          <div class="fl-desc">2024年女性导演影片总票房,仅占全年大盘11.7%</div>
+        </div>
+      </div>
+      <p class="chart-note-under" style="font-family:'IBM Plex Mono','SF Mono',Consolas,monospace;font-size:11.5px;color:var(--gray);margin-top:10px;"><span style="color:var(--gold)">FIG.10</span> 女性影视创作者层层筛选漏斗:从创作报名层到票房贡献层</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 九 时间线 ============ -->
+<section class="finding" id="s9">
+  <div class="finding-inner">
+    <span class="numeral">九 / NINE</span>
+    <h2 class="finding-title">十五年的刻度:一场未完的拉锯</h2>
+    <div class="finding-body">
+      <p>把这一切放进时间轴,变化确实在发生。2010年,女导演作品占比仅6.3%;2019年,官方出台女性导演专项扶持政策;2022年,网剧赛道开放,女导演占比升至16%;到2024年,赛道进一步分化,短视频领域女性创作者占比已突破22%。</p>
+      <p>但同一条时间轴上也写着:2019年爆款影片依然由男性垄断,女导演占比不足9%;2022年文艺片实现突围的同时,商业资源仍在向男性倾斜。<strong>这与其说是一条上升曲线,不如说是一场仍未打破的拉锯战</strong>——局部松动是真实的,结构性壁垒同样是真实的,而且往往是新赛道先松动,核心商业赛道最后松动,甚至一直没有松动。</p>
+      <div class="timeline" id="timeline11">
+        <div class="fill" id="timelineFill"></div>
+        <div class="tl-node">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2010</div>
+          <div class="tl-desc">院线扩张,女导演作品仅6.3%。《七月与安生》获奖,女性创作议题走入大众视野</div>
+        </div>
+        <div class="tl-node">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2019</div>
+          <div class="tl-desc">官方出台女性导演专项扶持政策,但爆款影片仍由男性垄断,女导演占比不足9%</div>
+        </div>
+        <div class="tl-node">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2022</div>
+          <div class="tl-desc">网剧赛道开放,女导演占比升至16%;文艺片突围,商业资源仍倾斜男性</div>
+        </div>
+        <div class="tl-node">
+          <div class="tl-dot"></div>
+          <div class="tl-year">2024</div>
+          <div class="tl-desc">赛道分化,短视频领域仅女性创作者占比突破22%</div>
+        </div>
+      </div>
+      <p class="chart-note-under" style="font-family:'IBM Plex Mono','SF Mono',Consolas,monospace;font-size:11.5px;color:var(--gray);margin-top:6px;"><span style="color:var(--gold)">FIG.11</span> 2010–2024 国内女性影视创作者发展历程时间轴</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 结语 ============ -->
+<section class="conclusion">
+  <div class="conclusion-inner">
+    <span class="numeral">结语 / EPILOGUE</span>
+    <h2>看得见的形象,<br>看不见的壁垒</h2>
+    <p>从幕后署名到镜头焦点,从叙事视角到角色画像,再到票房天花板,数据一层一层揭开的,是一个几乎无处不在、却极少被正面讨论的结构性问题:银幕上的刻板印象与银幕后的权力失衡,其实是同一枚硬币的两面。</p>
+    <p>行业从不缺少愿意讲述女性故事的创作者——短片领域近半数的女性创作者比例已经证明了这一点。行业缺少的,是<strong>愿意为这些故事投入同等资源、也愿意让女性角色跳出固定人设的决策者</strong>。</p>
+    <p>银幕上,女性形象正在变得多元,但角色能跳出的框架,始终由镜头之外的人划定;银幕之后,决定"谁来讲、怎么讲、讲给谁看"的权力结构,却依然森严。这或许才是这组数据留给我们最后的问题:当我们谈论"女性叙事"的进步时,进步的到底是形象,还是权力?</p>
+    <div class="sign">
+      <div class="swatch"><div class="f"></div><div class="m"></div></div>
+      <span>女性叙事,不该只是一道待完成的配额</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-wrap">
+    <div>数据来源:新京报×人民网、金鸡创投、FIRST影展、柏林电影节、公开票房及收视数据整理</div>
+    <div>制作说明:本页图表来源于多方公开数据整理与可视化,用于课程数据新闻实践,不代表任何机构立场</div>
+    <div id="year-line">© 2026 · 一份关于影视行业性别版图的数据观察</div>
+  </div>
+</footer>
+
+<script>
+  // scroll progress
+  const progress = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+  });
+  document.getElementById('clock').textContent = 'VOL. 01 · 2026';
+
+  /* ================= Dependency-free chart engine (no external libraries) ================= */
+  const COLOR_RED = '#9c2b2f';
+  const COLOR_TEAL = '#1b6b68';
+  const COLOR_GOLD = '#c49a3a';
+  const COLOR_GRAY = '#75705f';
+  const COLOR_INK  = '#3a3630';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const k in attrs) {
+      if (k === 'class') node.className = attrs[k];
+      else if (k === 'html') node.innerHTML = attrs[k];
+      else node.setAttribute(k, attrs[k]);
+    }
+    children.forEach(c => { if (c) node.appendChild(c); });
+    return node;
+  }
+  function svg(tag, attrs = {}) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const k in attrs) node.setAttribute(k, attrs[k]);
+    return node;
+  }
+  function legend(container, items) {
+    const wrap = el('div', { class: 'viz-legend' });
+    items.forEach(it => {
+      wrap.appendChild(el('span', {}, (() => {
+        const d = el('span', { class: 'dot' }); d.style.background = it.color; return d;
+      })(), document.createTextNode(it.label)));
+    });
+    container.appendChild(wrap);
+  }
+  function nextFrame(fn) { requestAnimationFrame(() => requestAnimationFrame(fn)); }
+
+  /* ---------- 1. Grouped vertical bar chart ---------- */
+  function renderBarChart(id, { categories, series, max, unit = '%', gridStep }) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('viz-bar');
+    const step = gridStep || max / 5;
+    for (let v = 0; v <= max; v += step) {
+      const pct = (1 - v / max) * 100;
+      root.appendChild(el('div', { class: 'grid-line', style: `top:${pct}%` }));
+      root.appendChild(el('div', { class: 'grid-label', style: `top:${pct}%` }, document.createTextNode(Math.round(v) + unit)));
+    }
+    const plot = el('div', { class: 'plot-area', style: 'left:0;right:0;' });
+    categories.forEach((cat, ci) => {
+      const group = el('div', { class: 'bar-group' });
+      series.forEach(s => {
+        const col = el('div', { class: 'bar-col' });
+        col.style.background = s.color;
+        const val = s.values[ci];
+        col.dataset.target = (val / max * 100);
+        col.appendChild(el('div', { class: 'bar-val' }, document.createTextNode(val + unit)));
+        group.appendChild(col);
+      });
+      group.appendChild(el('div', { class: 'cat-label' }, document.createTextNode(cat)));
+      plot.appendChild(group);
+    });
+    root.appendChild(plot);
+    legend(root.parentElement, series.map(s => ({ color: s.color, label: s.name })));
+    nextFrame(() => {
+      root.classList.add('revealed');
+      plot.querySelectorAll('.bar-col').forEach(c => { c.style.height = c.dataset.target + '%'; });
+    });
+  }
+
+  /* ---------- 2. Horizontal grouped bar ---------- */
+  function renderHBarChart(id, { categories, series, max }) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('viz-hbar');
+    categories.forEach((cat, ci) => {
+      const row = el('div', { class: 'hb-row' });
+      row.appendChild(el('div', { class: 'hb-cat' }, document.createTextNode(cat)));
+      series.forEach(s => {
+        const val = s.values[ci];
+        const track = el('div', { class: 'hb-track' });
+        const fill = el('div', { class: 'hb-fill' });
+        fill.style.background = s.color;
+        fill.dataset.target = (val / max * 100);
+        fill.appendChild(el('div', { class: 'hb-val' }, document.createTextNode(val + '%')));
+        track.appendChild(fill);
+        row.appendChild(track);
+      });
+      root.appendChild(row);
+    });
+    legend(root.parentElement, series.map(s => ({ color: s.color, label: s.name })));
+    nextFrame(() => {
+      root.classList.add('revealed');
+      root.querySelectorAll('.hb-fill').forEach(f => { f.style.width = f.dataset.target + '%'; });
+    });
+  }
+
+  /* ---------- 3. Stacked 100% bar ---------- */
+  function renderStackChart(id, { categories, segments }) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('viz-stack');
+    categories.forEach((cat, ci) => {
+      const rowWrap = el('div', {});
+      rowWrap.appendChild(el('div', { class: 'st-cat' }, document.createTextNode(cat)));
+      const track = el('div', { class: 'st-track' });
+      segments.forEach(seg => {
+        const val = seg.values[ci];
+        const s = el('div', { class: 'st-seg' });
+        s.style.background = seg.color;
+        s.dataset.target = val;
+        s.appendChild(document.createTextNode(val + '%'));
+        track.appendChild(s);
+      });
+      rowWrap.appendChild(track);
+      root.appendChild(rowWrap);
+    });
+    legend(root.parentElement, segments.map(s => ({ color: s.color, label: s.name })));
+    nextFrame(() => {
+      root.querySelectorAll('.st-seg').forEach(s => { s.style.width = s.dataset.target + '%'; });
+    });
+  }
+
+  /* ---------- 4. Scatter (categorical x, numeric y) ---------- */
+  function renderScatterChart(id, { xCategories, series, max, unit = '亿' }) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('viz-scatter');
+    const step = max / 6;
+    for (let v = 0; v <= max; v += step) {
+      const pct = (1 - v / max) * 100;
+      root.appendChild(el('div', { class: 'grid-line', style: `top:${pct}%` }));
+      root.appendChild(el('div', { class: 'grid-label', style: `top:${pct}%` }, document.createTextNode(Math.round(v))));
+    }
+    const plot = el('div', { class: 'plot-area', style: 'left:0;right:0;' });
+    const n = xCategories.length;
+    xCategories.forEach((cat, i) => {
+      const leftPct = ((i + 0.5) / n) * 100;
+      plot.appendChild(el('div', { class: 'sc-col-label', style: `left:${leftPct}%` }, document.createTextNode(cat)));
+    });
+    series.forEach((s, si) => {
+      s.points.forEach((p, pi) => {
+        const leftPct = ((p.x + 0.5) / n) * 100;
+        const topPct = (1 - p.y / max) * 100;
+        const dot = el('div', { class: 'dot', style: `left:${leftPct}%; top:${topPct}%; background:${s.color}; color:${s.color};` });
+        dot.title = `${s.name}: ${p.y}${unit}`;
+        plot.appendChild(dot);
+      });
+    });
+    root.appendChild(plot);
+    legend(root.parentElement, series.map(s => ({ color: s.color, label: s.name })));
+    nextFrame(() => root.classList.add('revealed'));
+  }
+
+  /* ---------- 5. Donut chart (SVG stroke-dasharray) ---------- */
+  function renderDonutChart(id, { segments, total }) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('viz-donut');
+    const size = 200, r = 76, cx = size / 2, cy = size / 2, circumference = 2 * Math.PI * r;
+    const s = svg('svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}` });
+    let offsetAcc = 0;
+    segments.forEach(seg => {
+      const frac = seg.value / total;
+      const dash = frac * circumference;
+      const circle = svg('circle', {
+        cx, cy, r, fill: 'none', stroke: seg.color, 'stroke-width': 26,
+        'stroke-dasharray': `${circumference} ${circumference}`,
+        'stroke-dashoffset': circumference,
+        transform: `rotate(-90 ${cx} ${cy})`
+      });
+      circle.dataset.targetOffset = circumference - dash;
+      circle.dataset.rotate = (offsetAcc / total) * 360;
+      circle.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.16,.84,.24,1)';
+      s.appendChild(circle);
+      offsetAcc += seg.value;
+    });
+    // re-rotate each circle to its start position using strokeDashoffset trick:
+    // simpler approach: use separate rotation wrapper per segment via transform
+    s.innerHTML = '';
+    offsetAcc = 0;
+    segments.forEach(seg => {
+      const frac = seg.value / total;
+      const dash = frac * circumference;
+      const rotateDeg = (offsetAcc / total) * 360 - 90;
+      const circle = svg('circle', {
+        cx, cy, r, fill: 'none', stroke: seg.color, 'stroke-width': 26,
+        'stroke-dasharray': `${circumference} ${circumference}`,
+        'stroke-dashoffset': circumference,
+        transform: `rotate(${rotateDeg} ${cx} ${cy})`
+      });
+      circle.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.16,.84,.24,1)';
+      circle.dataset.target = circumference - dash;
+      s.appendChild(circle);
+      offsetAcc += seg.value;
+    });
+    root.appendChild(s);
+    legend(root, segments.map(seg => ({ color: seg.color, label: `${seg.name} · ${((seg.value/total)*100).toFixed(1)}%` })));
+    nextFrame(() => {
+      s.querySelectorAll('circle').forEach(c => { c.setAttribute('stroke-dashoffset', c.dataset.target); });
+    });
+  }
+
+  /* ---------- 6. Radar chart (n-axis, SVG) ---------- */
+  function renderRadarChart(id, { axes, series, max }) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('viz-radar');
+    const size = 260, cx = size / 2, cy = size / 2 + 6, R = 92;
+    const n = axes.length;
+    const angleFor = i => (-90 + (360 / n) * i) * Math.PI / 180;
+    const s = svg('svg', { width: size, height: size + 26, viewBox: `0 0 ${size} ${size + 26}` });
+
+    // grid rings
+    [0.2, 0.4, 0.6, 0.8, 1].forEach(f => {
+      const pts = axes.map((_, i) => {
+        const a = angleFor(i);
+        return `${cx + Math.cos(a) * R * f},${cy + Math.sin(a) * R * f}`;
+      }).join(' ');
+      s.appendChild(svg('polygon', { points: pts, fill: 'none', stroke: '#e6dfd0', 'stroke-width': 1 }));
+    });
+    // axis lines + labels
+    axes.forEach((label, i) => {
+      const a = angleFor(i);
+      const x2 = cx + Math.cos(a) * R, y2 = cy + Math.sin(a) * R;
+      s.appendChild(svg('line', { x1: cx, y1: cy, x2, y2, stroke: '#e6dfd0', 'stroke-width': 1 }));
+      const lx = cx + Math.cos(a) * (R + 26), ly = cy + Math.sin(a) * (R + 20);
+      const t = svg('text', { x: lx, y: ly, 'text-anchor': 'middle', 'font-size': 11.5, fill: COLOR_INK, 'font-family': "'PingFang SC','Microsoft YaHei',sans-serif" });
+      t.textContent = label;
+      s.appendChild(t);
+    });
+    // data polygons (start collapsed at center, animate outward via transform scale)
+    series.forEach(ser => {
+      const pts = axes.map((_, i) => {
+        const a = angleFor(i);
+        const f = ser.values[i] / max;
+        return `${cx + Math.cos(a) * R * f},${cy + Math.sin(a) * R * f}`;
+      }).join(' ');
+      const poly = svg('polygon', {
+        points: pts, fill: ser.color, 'fill-opacity': 0.32, stroke: ser.color, 'stroke-width': 2,
+        transform: `translate(${cx} ${cy}) scale(0) translate(${-cx} ${-cy})`
+      });
+      poly.style.transition = 'transform .9s cubic-bezier(.16,.84,.24,1)';
+      poly.dataset.cx = cx; poly.dataset.cy = cy;
+      s.appendChild(poly);
+    });
+    root.appendChild(s);
+    legend(root.parentElement || root, series.map(ser => ({ color: ser.color, label: ser.name })));
+    nextFrame(() => {
+      s.querySelectorAll('polygon[fill-opacity]').forEach(p => {
+        p.setAttribute('transform', `translate(${p.dataset.cx} ${p.dataset.cy}) scale(1) translate(${-p.dataset.cx} ${-p.dataset.cy})`);
+      });
+    });
+  }
+
+  /* ---------- 7. Line chart (single or dual axis, SVG draw-in) ---------- */
+  function renderLineChart(id, { xLabels, series, yLeftMax, yRightMax, height = 260, xTickEvery = 1 }) {
+    const root = document.getElementById(id);
+    if (!root) return;
+    root.classList.add('viz-line');
+    const width = root.clientWidth || 600;
+    const padL = 34, padR = yRightMax ? 34 : 10, padT = 10, padB = 26;
+    const plotW = width - padL - padR, plotH = height - padT - padB;
+    const n = xLabels.length;
+    const xFor = i => padL + (n === 1 ? 0 : (plotW * i) / (n - 1));
+
+    const s = svg('svg', { width, height, viewBox: `0 0 ${width} ${height}` });
+
+    const leftMax = yLeftMax;
+    const steps = 5;
+    for (let k = 0; k <= steps; k++) {
+      const v = (leftMax / steps) * k;
+      const y = padT + plotH - (v / leftMax) * plotH;
+      root.appendChild(el('div', { class: 'grid-line', style: `top:${y}px; left:${padL}px; right:${padR}px;` }));
+      root.appendChild(el('div', { class: 'grid-label', style: `top:${y}px; left:0px;` }, document.createTextNode(Math.round(v))));
+      if (yRightMax) {
+        const vr = (yRightMax / steps) * k;
+        root.appendChild(el('div', { class: 'grid-label', style: `top:${y}px; right:0px; left:auto;` }, document.createTextNode(Math.round(vr))));
+      }
+    }
+    xLabels.forEach((lab, i) => {
+      if (i % xTickEvery !== 0 && i !== n - 1) return;
+      root.appendChild(el('div', { class: 'x-label', style: `left:${xFor(i)}px;` }, document.createTextNode(lab)));
+    });
+
+    series.forEach(ser => {
+      const scaleMax = ser.axis === 'right' ? yRightMax : leftMax;
+      const pts = ser.values.map((v, i) => [xFor(i), padT + plotH - (v / scaleMax) * plotH]);
+      const d = pts.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
+      const path = svg('path', {
+        d, fill: 'none', stroke: ser.color, 'stroke-width': 2.4,
+        'stroke-dasharray': ser.dash ? '6 4' : 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      });
+      s.appendChild(path);
+      const len = 3000;
+      path.style.strokeDasharray = ser.dash ? `6 4` : `${len}`;
+      if (!ser.dash) {
+        path.style.strokeDasharray = `${len}`;
+        path.style.strokeDashoffset = `${len}`;
+        path.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.16,.84,.24,1)';
+        path.dataset.animate = '1';
+      } else {
+        path.style.opacity = '0';
+        path.style.transition = 'opacity 1.2s ease .3s';
+        path.dataset.fadeIn = '1';
+      }
+      pts.forEach(p => {
+        const dot = svg('circle', { class: 'pt', cx: p[0], cy: p[1], r: 3.2, fill: ser.color, opacity: 0 });
+        dot.style.transition = 'opacity .5s ease .9s';
+        dot.dataset.fadeIn = '1';
+        s.appendChild(dot);
+      });
+    });
+    root.appendChild(s);
+    legend(root.parentElement, series.map(ser => ({ color: ser.color, label: ser.name })));
+    nextFrame(() => {
+      s.querySelectorAll('path[data-animate]').forEach(p => { p.style.strokeDashoffset = '0'; });
+      s.querySelectorAll('[data-fade-in]').forEach(p => { p.style.opacity = '1'; });
+      s.querySelectorAll('path').forEach(p => { p.style.opacity = '1'; });
+      s.querySelectorAll('circle.pt').forEach(c => { c.style.opacity = '1'; });
+    });
+  }
+
+  /* ================= Data + trigger-on-scroll ================= */
+  const vizBuilders = {
+    viz01: () => renderBarChart('viz01', {
+      categories: ['好莱坞TOP250\n导演', '好莱坞TOP250\n编剧', '中国院线导演\n(2020)'],
+      series: [
+        { name: '女性占比', color: COLOR_RED, values: [22, 23, 11] },
+        { name: '男性占比', color: COLOR_TEAL, values: [78, 77, 89] }
+      ], max: 100
+    }),
+    viz02: () => renderDonutChart('viz02', {
+      total: 110,
+      segments: [
+        { name: '纯男主剧 · 46部', color: COLOR_TEAL, value: 46 },
+        { name: '纯女主剧 · 22部', color: COLOR_RED, value: 22 },
+        { name: '群像/双主角剧 · 42部', color: COLOR_GOLD, value: 42 }
+      ]
+    }),
+    viz03: () => renderHBarChart('viz03', {
+      categories: ['40岁以上主角', '强类型影片核心主角', '脱离婚恋的职场主线角色'],
+      series: [
+        { name: '男性占比', color: COLOR_TEAL, values: [37.8, 86.9, 80.6] },
+        { name: '女性占比', color: COLOR_RED, values: [8.9, 12.6, 18.8] }
+      ], max: 100
+    }),
+    viz04: () => renderStackChart('viz04', {
+      categories: ['国产票房TOP头部影片', '全球大片/好莱坞超英'],
+      segments: [
+        { name: '未通过(女性角色无有效对话)', color: COLOR_RED, values: [67, 68] },
+        { name: '通过测试', color: COLOR_TEAL, values: [33, 32] }
+      ]
+    }),
+    viz05: () => renderScatterChart('viz05', {
+      xCategories: ['传统工业赛道\n(悬疑/动作)', '大众现实赛道\n(喜剧/剧情)'],
+      max: 60,
+      series: [
+        { name: '男性导演', color: COLOR_TEAL, points: [{ x: 0, y: 45 }, { x: 1, y: 40 }] },
+        { name: '女性导演', color: COLOR_RED, points: [{ x: 0, y: 5.5 }, { x: 1, y: 54 }] }
+      ]
+    }),
+    viz06: () => renderRadarChart('viz06', {
+      axes: ['国内院线', '好莱坞院线', '美国流媒体'],
+      max: 100,
+      series: [
+        { name: '男性占比', color: COLOR_TEAL, values: [88, 91, 85] },
+        { name: '女性占比', color: COLOR_RED, values: [12, 9, 15] }
+      ]
+    }),
+    viz07: () => renderBarChart('viz07', {
+      categories: ['全年院线\n总票房', '亿元票房\n导演人数', '强类型商业片\n主创'],
+      series: [
+        { name: '男性占比', color: COLOR_TEAL, values: [88.3, 90.0, 90.9] },
+        { name: '女性占比', color: COLOR_RED, values: [11.7, 10.0, 9.0] }
+      ], max: 100
+    }),
+    viz08: () => renderLineChart('viz08', {
+      xLabels: ['2017', '2018', '2019', '2020'],
+      yLeftMax: 50, yRightMax: 20, height: 260,
+      series: [
+        { name: '柏林电影节华语入围比例', color: COLOR_RED, values: [22, 21, 44, 33] },
+        { name: '国内院线上映国产片比例', color: COLOR_TEAL, values: [11, 9, 10, 11], axis: 'right', dash: true }
+      ]
+    }),
+    viz09: () => renderLineChart('viz09', {
+      xLabels: ['2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024'],
+      yLeftMax: 2.5, height: 280, xTickEvery: 2,
+      series: [
+        { name: '男性题材平均收视率', color: COLOR_TEAL, values: [1.56,1.62,1.49,1.78,1.67,1.72,1.59,2.12,1.48,1.69,1.54,1.38,1.27,1.41,1.10] },
+        { name: '女性题材平均收视率', color: COLOR_RED, values: [1.32,1.87,1.76,1.92,1.85,2.01,1.79,1.52,1.65,1.58,1.72,1.46,1.32,1.25,1.18] }
+      ]
+    })
+  };
+
+  const vizObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        if (vizBuilders[id] && !entry.target.dataset.built) {
+          entry.target.dataset.built = '1';
+          vizBuilders[id]();
+        }
+        vizObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  Object.keys(vizBuilders).forEach(id => {
+    const target = document.getElementById(id);
+    if (target) vizObserver.observe(target);
+  });
+
+  /* ================= Funnel reveal animation ================= */
+  const funnelObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const layers = entry.target.querySelectorAll('.funnel-layer');
+        layers.forEach((layer, i) => {
+          setTimeout(() => {
+            layer.style.width = layer.dataset.pct + '%';
+            layer.classList.add('visible');
+          }, i * 180);
+        });
+        funnelObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const funnelEl = document.getElementById('funnel10');
+  if (funnelEl) funnelObserver.observe(funnelEl);
+
+  /* ================= Timeline reveal animation ================= */
+  const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.getElementById('timelineFill').style.height = '100%';
+        const nodes = entry.target.querySelectorAll('.tl-node');
+        nodes.forEach((node, i) => {
+          setTimeout(() => node.classList.add('visible'), i * 220);
+        });
+        timelineObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const timelineEl = document.getElementById('timeline11');
+  if (timelineEl) timelineObserver.observe(timelineEl);
+</script>
+
+</body>
+</html>
